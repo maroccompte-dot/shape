@@ -46,7 +46,7 @@ export function Footer() {
           </Link>
           <p className="mb-4 max-w-xs text-sm leading-relaxed text-muted">
             {SITE.tagline}. Compatible Maroc Telecom, Inwi et Orange — tarifs
-            100 % DHS.
+            en DHS.
           </p>
           <div className="flex flex-col gap-2 text-sm">
             <a

@@ -35,7 +35,7 @@ export function HeroPricingPanel() {
             sans coupure
           </h1>
           <p className="mt-5 max-w-xl text-base leading-relaxed text-violet-100/65 sm:text-lg">
-            Packs Shape 100 % DHS —{" "}
+            Packs Shape en dirhams —{" "}
             <strong className="text-white">Pro 299</strong>,{" "}
             <strong className="text-white">Extra 449</strong>,{" "}
             <strong className="text-white">Premium 599</strong> DH / 12 mois.

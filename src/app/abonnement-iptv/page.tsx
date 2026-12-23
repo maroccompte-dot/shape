@@ -53,7 +53,7 @@ export default function AbonnementPage() {
           Choisissez un{" "}
           <strong className="text-foreground">Abonnement IPTV</strong> pensé
           pour les réseaux marocains : architecture OTT Anti-Freeze, chaînes HD /
-          FHD / 4K UHD, bibliothèque VOD massive et tarifs exclusivement en DHS
+          FHD / 4K UHD, bibliothèque VOD massive et tarifs affichés en DHS
           sur {SITE.domain}.
         </p>
       </header>

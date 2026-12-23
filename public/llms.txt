@@ -2,7 +2,7 @@
 
 > Shape.ma — abonnement IPTV Maroc premium (Pro 299 / Extra 449 / Premium 599 DHS), Anti-Freeze, 4K, compatible Maroc Telecom, Inwi et Orange. Activation WhatsApp 24/7.
 
-Site officiel : https://shape.ma — contenu fr-MA, tarifs 100 % DHS (sans euro).
+Site officiel : https://shape.ma — contenu fr-MA, tarifs en DHS. Paiement : virement Attijariwafa / CIH au Maroc, carte via Stripe (€) hors Maroc.
 
 ## Navigation principale
 

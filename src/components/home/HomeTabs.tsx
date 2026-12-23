@@ -183,8 +183,8 @@ export function HomeTabs() {
 function PanelPourquoi() {
   const points = [
     {
-      t: "100 % DHS",
-      d: "Pro 299 · Extra 449 · Premium 599 DH / 12 mois. Aucun tarif euro.",
+      t: "Prix en DHS",
+      d: "Pro 299 · Extra 449 · Premium 599 DH / 12 mois.",
     },
     {
       t: "Serveurs Maroc-friendly",
@@ -541,8 +541,8 @@ function PanelCommande() {
     },
     {
       n: "2",
-      t: "Payez en DHS",
-      d: "Virement CIH / Attijari / BMCE ou mode WhatsApp.",
+      t: "Payez",
+      d: "Virement Attijariwafa ou CIH, ou carte via Stripe hors Maroc.",
     },
     {
       n: "3",
@@ -563,8 +563,8 @@ function PanelCommande() {
         Commander Shape en quelques minutes
       </h3>
       <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
-        Parcours 100 % marocain : pas de carte internationale obligatoire, pas
-        d&apos;euro. Le concierge AI prépare votre message WhatsApp.
+        Au Maroc, un simple virement suffit : pas besoin de carte
+        internationale. Le concierge AI prépare votre message WhatsApp.
       </p>
 
       <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">

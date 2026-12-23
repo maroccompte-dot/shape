@@ -58,7 +58,7 @@ export function SmartPackRecommender() {
           </h2>
           <p className="mt-1 text-sm text-muted">
             Agent Shape : répondez à 3 questions pour obtenir le pack IPTV Maroc
-            adapté à votre foyer (tarifs DHS uniquement).
+            adapté à votre foyer (tarifs en DHS).
           </p>
         </div>
       </div>

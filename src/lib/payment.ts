@@ -43,7 +43,7 @@ export function formatRib(rib: string): string {
 
 /** Discours paiement */
 export const PAYMENT_DISCOURSE = {
-  mad: "Au Maroc : virement Attijariwafa bank ou CIH Bank, ou dépôt CashPlus / Wafacash. Envoyez le reçu au concierge pour activer.",
+  mad: "Au Maroc : virement Attijariwafa bank ou CIH Bank. Envoyez le reçu au concierge pour activer.",
   eur: "Hors Maroc / MRE : carte bancaire en euros via Stripe (Visa / Mastercard). Joignez le reçu au concierge.",
-  both: "Maroc : virement Attijariwafa / CIH ou dépôt CashPlus / Wafacash. International : carte (€) Stripe. Le reçu déclenche l'activation.",
+  both: "Maroc : virement Attijariwafa / CIH. International : carte (€) Stripe. Le reçu déclenche l'activation.",
 } as const;

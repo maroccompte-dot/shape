@@ -6,7 +6,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     category: "Facturation & Paiement au Maroc",
     question: "Quels moyens de paiement acceptez-vous au Maroc ?",
     answer:
-      "Shape accepte les paiements en DHS via WhatsApp : virement bancaire, CIH / Attijari / BMCE, cash à la livraison selon ville, et parfois paiement mobile. Les tarifs affichés (299 / 449 / 599 DHS) sont annuels, sans euro. Pour le détail RIB / Stripe, ouvrez le concierge Shape.",
+      "Au Maroc : virement bancaire vers Attijariwafa bank ou CIH Bank. Hors Maroc : carte Visa ou Mastercard via Stripe, en euros. Les tarifs affichés (299 / 449 / 599 DHS) sont annuels. Pour obtenir le RIB ou le lien Stripe, ouvrez le concierge Shape en bas de page.",
   },
   {
     id: "pay-2",

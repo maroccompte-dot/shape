@@ -20,7 +20,7 @@ const STEPS = [
     n: "02",
     icon: Lock,
     title: "Payer en sécurité",
-    subtitle: "Paiement protégé 100 % en DHS",
+    subtitle: "Virement au Maroc, carte via Stripe ailleurs",
     href: "/contact",
   },
   {
@@ -38,9 +38,6 @@ const PAYMENTS: {
   width: number;
   height: number;
 }[] = [
-  { name: "Orange Money", src: "/payments/orange.svg", width: 64, height: 24 },
-  { name: "Cash Plus", src: "/payments/cashplus.png", width: 84, height: 24 },
-  { name: "Wafacash", src: "/payments/wafacash.png", width: 90, height: 24 },
   {
     name: "Attijariwafa bank",
     src: "/payments/attijari.png",
@@ -50,8 +47,6 @@ const PAYMENTS: {
   { name: "Visa", src: "/payments/visa.svg", width: 52, height: 20 },
   { name: "Mastercard", src: "/payments/mastercard.svg", width: 40, height: 26 },
   { name: "CIH Bank", src: "/payments/cih.png", width: 84, height: 22 },
-  { name: "Bank of Africa", src: "/payments/boa.png", width: 100, height: 22 },
-  { name: "Binance", src: "/payments/binance.svg", width: 26, height: 26 },
   { name: "Stripe", src: "/payments/stripe.svg", width: 56, height: 24 },
 ];
 
@@ -116,7 +111,7 @@ export function BottomProcessPayments() {
           <div className="relative flex justify-center">
             <span className="inline-flex items-center gap-2 bg-[#0a090f] px-4 text-sm font-semibold text-white">
               <CreditCard className="h-4 w-4 text-purple" />
-              Moyens de paiement flexibles
+              Moyens de paiement
             </span>
           </div>
         </div>
@@ -140,8 +135,8 @@ export function BottomProcessPayments() {
         </div>
 
         <p className="mt-5 text-center text-xs text-muted">
-          Paiements locaux Maroc (Orange Money, Cash Plus, Wafacash, banques) +
-          Visa / Mastercard / Stripe · validation via WhatsApp Shape.
+          Maroc : virement Attijariwafa bank ou CIH Bank. Hors Maroc : carte Visa
+          ou Mastercard via Stripe, en euros. Validation via WhatsApp.
         </p>
       </div>
     </section>

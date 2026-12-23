@@ -61,7 +61,7 @@ const QUICK = [
   {
     label: "Payer (RIB / Stripe)",
     reply:
-      "Maroc = virement Attijariwafa ou CIH (ou CashPlus / Wafacash) ; hors Maroc = carte Stripe (€). Choisissez ci-dessous.",
+      "Maroc = virement Attijariwafa ou CIH ; hors Maroc = carte Stripe (€). Choisissez ci-dessous.",
     href: null,
     pay: { kind: "choose" } as PayPanel,
   },
@@ -220,9 +220,6 @@ function PayChooser({
         <CreditCard className="h-3.5 w-3.5 text-[#a5a0ff]" />
         Stripe carte (€) — hors Maroc
       </button>
-      <p className="text-[10px] text-muted">
-        CashPlus / Wafacash : demandez les infos via WhatsApp checkout.
-      </p>
     </div>
   );
 }
@@ -281,7 +278,7 @@ export function FloatingAgentDock() {
 
   function showPayChooser(extra = "") {
     pushBot(
-      `${extra}Maroc : virement Attijariwafa ou CIH, ou CashPlus / Wafacash. Hors Maroc : Stripe (€).`.trim(),
+      `${extra}Nous acceptons le virement Attijariwafa ou CIH au Maroc, et la carte via Stripe (€) hors Maroc.`.trim(),
       { pay: { kind: "choose" } }
     );
   }

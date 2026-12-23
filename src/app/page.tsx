@@ -75,12 +75,12 @@ const STEPS = [
   {
     n: "01",
     title: "Choisissez votre pack",
-    text: "Pro 299 DH, Extra 449 DH ou Premium 599 DH / 12 mois — 100 % DHS.",
+    text: "Pro 299 DH, Extra 449 DH ou Premium 599 DH / 12 mois.",
   },
   {
     n: "02",
-    title: "Payez via WhatsApp",
-    text: "Virement CIH, Attijari, BMCE ou mode convenu avec le concierge Shape.",
+    title: "Payez par virement ou carte",
+    text: "Au Maroc : virement Attijariwafa ou CIH. Hors Maroc : carte bancaire via Stripe.",
   },
   {
     n: "03",
@@ -159,7 +159,6 @@ export default function HomePage() {
                 téléphone ou TV Box — sans décodeur satellite classique.
               </p>
               <p>
-                Contrairement aux offres floues en euro,{" "}
                 <strong className="text-white">shape.ma</strong> affiche des
                 tarifs clairs en dirhams :{" "}
                 <Link href="/abonnement-iptv" className="text-purple underline">
@@ -193,7 +192,7 @@ export default function HomePage() {
             </h3>
             <ul className="mt-4 space-y-3 text-sm text-muted">
               {[
-                "Prix 100 % DHS, packs Pro / Extra / Premium",
+                "Prix clairs en DHS, packs Pro / Extra / Premium",
                 "Anti-Freeze intégré jusqu'à la v2.2 Premium",
                 "Extra & Premium : jusqu'à 3 appareils, 1 flux actif",
                 "Compatible Maroc Telecom, Inwi, Orange",
@@ -448,8 +447,8 @@ export default function HomePage() {
             },
             {
               icon: CheckCircle2,
-              title: "Paiement local",
-              text: "Virements bancaires marocains et suivi WhatsApp.",
+              title: "Paiement simple",
+              text: "Virement Attijariwafa ou CIH, ou carte bancaire via Stripe hors Maroc.",
             },
           ].map((item) => (
             <article
@@ -526,9 +525,8 @@ export default function HomePage() {
             stabilité et le support. Shape propose trois packs annuels clairs —
             <strong className="text-white"> Pro 299 DH</strong>,{" "}
             <strong className="text-white">Extra 449 DH</strong> et{" "}
-            <strong className="text-white">Premium 599 DH</strong> — sans prix
-            en euro. Le pack Pro convient pour démarrer sur un appareil en HD /
-            FHD. Extra et Premium ouvrent le 4K, un catalogue XXL et
+            <strong className="text-white">Premium 599 DH</strong>. Le pack Pro
+            convient pour démarrer sur un appareil en HD / FHD. Extra et Premium ouvrent le 4K, un catalogue XXL et
             l&apos;installation jusqu&apos;à trois appareils (Smart TV,
             smartphone, TV Box/PC), avec une règle essentielle pour éviter le
             freeze : <strong className="text-white">un seul flux actif à la fois</strong>{" "}
