@@ -98,5 +98,5 @@ export async function POST(req: Request) {
   if (!raw) return Response.json({ error: "unavailable" }, { status: 502 });
 
   const { reply, cards } = parseReply(raw);
-  return Response.json({ reply: reply || "Voici :", cards });
+  return Response.json({ reply: reply || "Voici ce qu'il vous faut :", cards });
 }
