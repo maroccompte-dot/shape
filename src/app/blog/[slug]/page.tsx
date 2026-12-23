@@ -2,10 +2,16 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { Clock } from "lucide-react";
-import { BLOG_POSTS, formatBlogDate, getPostBySlug } from "@/lib/blog-data";
+import {
+  BLOG_POSTS,
+  formatBlogDate,
+  getPostBySlug,
+  readingMinutes,
+} from "@/lib/blog-data";
 import { buildMetadata, absoluteUrl } from "@/lib/seo";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { LinkedText } from "@/components/ui/LinkedText";
 import { SITE } from "@/lib/constants";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -64,19 +70,21 @@ export default async function BlogPostPage({ params }: Props) {
           <time dateTime={post.date}>{formatBlogDate(post.date)}</time>
           <span className="inline-flex items-center gap-1">
             <Clock className="h-3.5 w-3.5" />
-            {post.readingMinutes} min de lecture
+            {readingMinutes(post)} min de lecture
           </span>
         </p>
       </header>
 
       <div className="space-y-5 text-base leading-relaxed text-foreground/90">
         {post.content.map((paragraph) => (
-          <p key={paragraph.slice(0, 48)}>{paragraph}</p>
+          <p key={paragraph.slice(0, 48)}>
+            <LinkedText text={paragraph} />
+          </p>
         ))}
       </div>
 
       <aside className="mt-10 rounded-2xl border border-teal/40 bg-teal/10 p-5 text-sm">
-        <p className="font-semibold text-teal">Maillage interne Shape</p>
+        <p className="font-semibold text-teal">Pour aller plus loin</p>
         <ul className="mt-3 space-y-2 text-muted">
           <li>
             Souscrire :{" "}

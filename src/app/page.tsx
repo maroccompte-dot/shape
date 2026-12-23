@@ -138,11 +138,6 @@ export default function HomePage() {
           name: SITE.name,
           url: SITE.url,
           inLanguage: SITE.language,
-          potentialAction: {
-            "@type": "SearchAction",
-            target: `${SITE.url}/faq?q={search_term_string}`,
-            "query-input": "required name=search_term_string",
-          },
         }}
       />
       <JsonLd data={homeFaqLd} />
@@ -362,10 +357,10 @@ export default function HomePage() {
       {/* Parcours */}
       <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <h2 className="font-display text-2xl font-bold sm:text-3xl">
-          Parcours Shape — pages dédiées
+          Tout pour bien démarrer
         </h2>
         <p className="mt-2 text-sm text-muted">
-          Architecture multi-pages SEO : chaque besoin a sa route.
+          Choisir un pack, installer, tester sa ligne ou poser une question.
         </p>
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {[
@@ -373,7 +368,7 @@ export default function HomePage() {
               href: "/abonnement-iptv",
               icon: Tv,
               title: "Abonnement IPTV Maroc",
-              text: `Packs Pro Extra Premium dès ${PACKS[0].priceDhs} DHS + Smart Pack Recommender.`,
+              text: `Packs Pro Extra Premium dès ${PACKS[0].priceDhs} DHS, avec une aide au choix.`,
             },
             {
               href: "/installation-tutoriels",
@@ -397,13 +392,13 @@ export default function HomePage() {
               href: "/faq",
               icon: MessageCircle,
               title: "FAQ complète",
-              text: "Paiement, technique, mobilité, réseau — searchable.",
+              text: "Paiement, technique, mobilité, réseau : cherchez votre question.",
             },
             {
               href: "/contact",
               icon: Users,
               title: "Contact concierge",
-              text: "Triage agent + WhatsApp prérempli selon votre demande.",
+              text: "Message WhatsApp prérempli selon votre demande.",
             },
           ].map((card) => (
             <Link
@@ -424,10 +419,10 @@ export default function HomePage() {
       {/* Cities + trust */}
       <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <h2 className="font-display text-2xl font-bold sm:text-3xl">
-          IPTV Maroc — villes & confiance
+          IPTV partout au Maroc
         </h2>
         <p className="mt-2 text-sm text-muted">
-          Abonnés actifs dans les principales villes du Royaume.
+          Disponible partout au Maroc avec une connexion Internet adaptée.
         </p>
         <div className="mt-6 flex flex-wrap gap-2">
           {CITIES.map((c) => (
@@ -443,13 +438,13 @@ export default function HomePage() {
           {[
             {
               icon: Users,
-              title: "+12 000 foyers",
-              text: "Communauté Shape qui regarde live & VOD chaque jour.",
+              title: "Support WhatsApp",
+              text: "Une question sur la commande ou l'installation ? Écrivez-nous.",
             },
             {
               icon: Shield,
-              title: "Uptime 99.9 %",
-              text: "Supervision serveurs et bascule Anti-Freeze automatique.",
+              title: "Remboursement 15 jours",
+              text: "Sur demande motivée, selon notre politique de remboursement.",
             },
             {
               icon: CheckCircle2,

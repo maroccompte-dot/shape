@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { ChevronDown } from "lucide-react";
 import { FAQ_ITEMS } from "@/lib/faq-data";
+import { LinkedText } from "@/components/ui/LinkedText";
 import clsx from "clsx";
 
 const HOME_FAQ = FAQ_ITEMS.slice(0, 8);
@@ -60,7 +61,7 @@ export function HomeFaq() {
               </button>
               {open ? (
                 <div className="border-t border-border px-5 py-4 text-sm leading-relaxed text-muted">
-                  {item.answer}
+                  <LinkedText text={item.answer} />
                 </div>
               ) : null}
             </div>

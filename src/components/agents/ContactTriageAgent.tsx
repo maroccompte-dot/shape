@@ -80,10 +80,10 @@ export function ContactTriageAgent() {
   return (
     <div className="grid gap-8 lg:grid-cols-2">
       <section className="glass rounded-2xl border border-border p-6 sm:p-8">
-        <h2 className="font-display text-xl font-bold">Contact Triage Agent</h2>
+        <h2 className="font-display text-xl font-bold">Préparer mon message WhatsApp</h2>
         <p className="mt-2 text-sm text-muted">
-          Sélectionnez le type de demande et votre appareil : l&apos;agent génère
-          un message WhatsApp prérempli vers le concierge Shape.
+          Sélectionnez le type de demande et votre appareil : votre
+          message WhatsApp pour le concierge Shape est prêt à envoyer.
         </p>
 
         <div className="mt-5 space-y-4">
@@ -175,7 +175,7 @@ export function ContactTriageAgent() {
       </section>
 
       <section className="glass rounded-2xl border border-border p-6 sm:p-8">
-        <h2 className="font-display text-xl font-bold">Formulaire classique</h2>
+        <h2 className="font-display text-xl font-bold">Formulaire de contact</h2>
         <p className="mt-2 text-sm text-muted">
           Remplissez vos coordonnées : WhatsApp s&apos;ouvre avec votre message
           prêt, il ne reste qu&apos;à l&apos;envoyer.

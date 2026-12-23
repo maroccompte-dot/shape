@@ -34,7 +34,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     category: "Configuration Technique",
     question: "Comment installer Shape sur Smart TV LG ou Samsung ?",
     answer:
-      "Utilisez la page Installation IPTV Smart TV Maroc (/installation-tutoriels) : le wizard Instant Setup génère les étapes XC/M3U pour LG webOS, Samsung Tizen, Android TV, Xiaomi, Formuler, Apple et PC.",
+      "Utilisez /installation-tutoriels : l'assistant génère les étapes XC/M3U pour LG webOS, Samsung Tizen, Android TV, Xiaomi, Formuler, Apple et PC.",
   },
   {
     id: "tech-2",

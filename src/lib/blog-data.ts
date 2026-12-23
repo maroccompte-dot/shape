@@ -4,7 +4,6 @@ export interface BlogPost {
   description: string;
   keyword: string;
   date: string;
-  readingMinutes: number;
   category: string;
   content: string[];
 }
@@ -17,7 +16,6 @@ export const BLOG_POSTS: BlogPost[] = [
       "Guide complet pour stabiliser votre IPTV Maroc en fibre FTTH : débit 4K, DNS, QoS routeur et Anti-Freeze Shape.",
     keyword: "IPTV fibre optique Maroc",
     date: "2026-07-14",
-    readingMinutes: 9,
     category: "Réseau & Fibre",
     content: [
       "La fibre optique a transformé l'expérience IPTV Maroc. Avec un abonnement FTTH Maroc Telecom, Inwi ou Orange, vous disposez en théorie d'un débit largement suffisant pour le 4K UHD. Pourtant, beaucoup d'utilisateurs signalent encore du buffering. Ce guide explique comment tirer le maximum de votre ligne fibre avec Shape IPTV.",
@@ -34,14 +32,13 @@ export const BLOG_POSTS: BlogPost[] = [
       "Réglages LG webOS, Samsung Tizen et Android TV pour une Installation IPTV Smart TV Maroc sans erreur XC/M3U.",
     keyword: "Installation IPTV Smart TV Maroc",
     date: "2026-08-21",
-    readingMinutes: 11,
     category: "Installation",
     content: [
       "Une Installation IPTV Smart TV Maroc réussie dépend autant de l'application que des réglages système. Ce tutoriel couvre LG webOS, Samsung Tizen et Android TV / Google TV — les trois plateformes les plus répandues à Casablanca, Rabat, Marrakech et Tanger.",
       "Sur LG webOS, installez l'application IPTV Smarters ou SS IPTV via le Content Store, puis saisissez vos identifiants Shape (URL serveur XC + username / password). Passez la qualité vidéo sur « Auto » et activez le hardware decoding. Sur webOS 22+, autorisez le stockage local pour le cache VOD.",
       "Samsung Tizen préfère souvent Smart IPTV ou SS IPTV. Après activation du compte développeur (si requis), importez la playlist. Limitez le buffer à 3–5 secondes pour réduire le délai live, et évitez le Wi-Fi 2.4 GHz saturé : connectez la TV en Ethernet ou Wi-Fi 5 GHz.",
       "Android TV et Xiaomi Mi Box offrent le plus de flexibilité (TiviMate, IPTV Smarters Pro, OTT Navigator). Accordez les permissions réseau, désactivez l'économie d'énergie agressive, et mettez à jour Google Play Services. Pour Formuler et boxes Linux, utilisez MyTVOnline 2 avec le profil XC API Shape.",
-      "Notre assistant InstantSetupWizard sur /installation-tutoriels génère les étapes exactes selon votre appareil. Pour comparer Pro, Extra et Premium (299 / 449 / 599 DHS), rendez-vous sur /abonnement-iptv. Shape IPTV Maroc active l'application PRO dès la souscription.",
+      "Notre assistant d'installation sur /installation-tutoriels génère les étapes exactes selon votre appareil. Pour comparer Pro, Extra et Premium (299 / 449 / 599 DHS), rendez-vous sur /abonnement-iptv. Shape IPTV Maroc active l'application PRO dès la souscription.",
     ],
   },
   {
@@ -51,7 +48,6 @@ export const BLOG_POSTS: BlogPost[] = [
       "Diagnostic complet des freezes IPTV (Wi-Fi, DNS, ISP, serveur) et solutions Anti-Freeze 2.0 / 2.2 Shape.",
     keyword: "Serveur IPTV sans coupure Maroc",
     date: "2026-09-16",
-    readingMinutes: 10,
     category: "Stabilité",
     content: [
       "Le buffering reste la plainte n°1 des abonnés IPTV Maroc. Avant de changer de fournisseur, isolez la cause : réseau local, opérateur, ou serveur. Un Serveur IPTV sans coupure Maroc repose sur trois piliers — débit, latence et architecture Anti-Freeze.",
@@ -68,7 +64,6 @@ export const BLOG_POSTS: BlogPost[] = [
       "Comment installer IPTV sur 3 appareils au Maroc tout en gardant 1 connexion active pour une stabilité maximale.",
     keyword: "IPTV multi appareils Maroc",
     date: "2026-10-28",
-    readingMinutes: 8,
     category: "Mobilité",
     content: [
       "Regarder le foot à la maison, un film dans le train Casablanca–Rabat, puis une série le soir sur le téléphone : c'est le scénario multi-écrans que demandent les abonnés Shape. Les packs Extra et Premium répondent précisément à ce besoin de mobilité.",
@@ -113,6 +108,12 @@ export function getPostsSorted(): BlogPost[] {
   return [...BLOG_POSTS].sort((a, b) =>
     a.date < b.date ? 1 : a.date > b.date ? -1 : 0
   );
+}
+
+/** Durée de lecture calculée sur le texte (200 mots par minute). */
+export function readingMinutes(post: BlogPost): number {
+  const words = post.content.join(" ").split(/\s+/).length;
+  return Math.max(1, Math.round(words / 200));
 }
 
 export function getPostBySlug(slug: string): BlogPost | undefined {

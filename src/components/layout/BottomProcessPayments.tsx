@@ -39,7 +39,7 @@ const PAYMENTS: {
   height: number;
 }[] = [
   { name: "Orange Money", src: "/payments/orange.svg", width: 64, height: 24 },
-  { name: "Cash Plus", src: "/payments/cashplus.svg", width: 84, height: 24 },
+  { name: "Cash Plus", src: "/payments/cashplus.png", width: 84, height: 24 },
   { name: "Wafacash", src: "/payments/wafacash.png", width: 90, height: 24 },
   {
     name: "Attijariwafa bank",

@@ -110,13 +110,10 @@ export function HeroPricingPanel() {
       </div>
 
       <div className="relative z-10 mx-auto mt-8 flex max-w-7xl flex-wrap items-center gap-3 rounded-2xl border border-purple/20 bg-white/[0.04] px-4 py-3 text-sm text-violet-100/70 shadow-sm backdrop-blur-md">
-        <span className="relative flex h-2.5 w-2.5">
-          <span className="absolute inline-flex h-full w-full animate-pulse-dot rounded-full bg-success opacity-75" />
-          <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-success" />
+        <span className="font-semibold text-white">
+          Votre ligne est-elle prête pour la 4K ?
         </span>
-        <span className="font-semibold text-success">Serveurs Shape : ONLINE</span>
-        <span className="text-white/20">·</span>
-        <span>Latence Casa / Rabat &lt; 25 ms · Uptime 99.9 %</span>
+        <span>Mesurez latence et débit avant de commander.</span>
         <Link
           href="/test-connexion-serveur"
           className="ml-auto font-semibold text-purple hover:underline"

@@ -6,7 +6,7 @@ import { ContactTriageAgent } from "@/components/agents/ContactTriageAgent";
 export const metadata = buildMetadata({
   title: "Contact Shape IPTV Maroc — Concierge WhatsApp",
   description:
-    "Contactez Shape IPTV Maroc : agent de triage (nouvel abonnement, test rapide, assistance technique) et formulaire classique. WhatsApp prérempli.",
+    "Contactez Shape IPTV Maroc : nouvel abonnement, test rapide ou assistance technique. Votre message WhatsApp est préparé en quelques clics.",
   path: "/contact",
   keywords: ["Contact IPTV Maroc", "WhatsApp IPTV Maroc", "support IPTV"],
 });

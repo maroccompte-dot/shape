@@ -359,7 +359,7 @@ export function FloatingAgentDock() {
         reply = "J'ouvre la FAQ IPTV Maroc.";
         href = "/faq";
       } else if (lower.includes("contact") || lower.includes("support")) {
-        reply = "J'ouvre le triage contact / WhatsApp.";
+        reply = "J'ouvre la page contact / WhatsApp.";
         href = "/contact";
       } else if (lower.includes("blog") || lower.includes("guide")) {
         reply = "Guides fibre, buffering et multi-écrans — j'ouvre le blog.";
@@ -392,7 +392,7 @@ export function FloatingAgentDock() {
                   Concierge Shape AI
                 </p>
                 <p className="text-[11px] text-muted">
-                  Navigation agentique · fr-MA
+                  Commande, paiement et support
                 </p>
               </div>
             </div>

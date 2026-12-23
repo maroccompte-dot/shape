@@ -82,22 +82,18 @@ export function HomeTabs() {
       <div className="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div className="max-w-2xl">
           <p className="mb-2 text-xs font-bold uppercase tracking-[0.2em] text-purple">
-            Experience hub
+            Découvrir Shape
           </p>
           <h2 className="font-display text-2xl font-bold sm:text-3xl lg:text-4xl">
-            Hub IPTV Maroc —{" "}
+            L&apos;offre Shape{" "}
             <span className="bg-gradient-to-r from-purple to-fuchsia-400 bg-clip-text text-transparent">
-              onglets premium
+              en détail
             </span>
           </h2>
           <p className="mt-3 text-sm text-muted sm:text-base">
-            Cinq univers complets : avantages, catalogue, stabilité, mobilité et
-            commande. Cliquez un onglet pour explorer.
+            Avantages, catalogue, stabilité, mobilité et commande : choisissez un
+            onglet.
           </p>
-        </div>
-        <div className="hidden items-center gap-2 rounded-full border border-purple/25 bg-purple/10 px-4 py-2 text-xs font-semibold text-purple sm:inline-flex">
-          <span className="h-2 w-2 animate-pulse-dot rounded-full bg-success" />
-          Contenu interactif · fr-MA
         </div>
       </div>
 
@@ -106,7 +102,7 @@ export function HomeTabs() {
           {/* Vertical premium nav */}
           <div
             role="tablist"
-            aria-label="Hub IPTV Maroc"
+            aria-label="Offre Shape IPTV Maroc"
             className="flex gap-2 overflow-x-auto border-b border-purple/15 p-3 lg:flex-col lg:overflow-visible lg:border-b-0 lg:border-r lg:border-purple/15 lg:p-4"
           >
             {NAV.map((t, i) => {
@@ -237,9 +233,9 @@ function PanelPourquoi() {
 
       <div className="mt-8 flex flex-wrap items-center gap-6 rounded-2xl border border-purple/25 bg-purple/10 px-5 py-4">
         {[
-          { v: "99.9%", l: "Uptime" },
-          { v: "<25ms", l: "Latence cible" },
-          { v: "12k+", l: "Foyers" },
+          { v: "299 DH", l: "Dès / an" },
+          { v: "3", l: "Appareils (Extra & Premium)" },
+          { v: "15 jours", l: "Remboursement sur demande" },
           { v: "24/7", l: "Support" },
         ].map((s) => (
           <div key={s.l}>
@@ -608,7 +604,7 @@ function PanelCommande() {
             href="/contact"
             className="inline-flex items-center gap-2 rounded-xl border border-purple/40 px-4 py-2.5 text-sm font-semibold text-purple"
           >
-            Triage agent <ArrowRight className="h-4 w-4" />
+            Préparer mon message <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
       </div>

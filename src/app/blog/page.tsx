@@ -2,12 +2,12 @@ import Link from "next/link";
 import { Clock, Newspaper } from "lucide-react";
 import { buildMetadata } from "@/lib/seo";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
-import { formatBlogDate, getPostsSorted } from "@/lib/blog-data";
+import { formatBlogDate, getPostsSorted, readingMinutes } from "@/lib/blog-data";
 
 export const metadata = buildMetadata({
   title: "Blog IPTV Maroc — Guides fibre, Smart TV et stabilité",
   description:
-    "Blog Shape IPTV Maroc : optimiser la fibre, configurer Smart TV, résoudre le buffering et maîtriser le multi-écrans. Articles SEO fr-MA.",
+    "Blog Shape IPTV Maroc : optimiser la fibre, configurer Smart TV, résoudre le buffering et maîtriser le multi-écrans.",
   path: "/blog",
   keywords: ["Blog IPTV Maroc", "guide IPTV Maroc", "tutoriel IPTV"],
 });
@@ -19,7 +19,7 @@ export default function BlogHubPage() {
 
       <header className="mb-10 max-w-3xl">
         <p className="mb-3 inline-flex items-center gap-2 text-sm text-teal">
-          <Newspaper className="h-4 w-4" /> Hub éditorial Shape
+          <Newspaper className="h-4 w-4" /> Guides Shape
         </p>
         <h1 className="font-display text-3xl font-bold sm:text-4xl">
           Blog IPTV Maroc
@@ -62,7 +62,7 @@ export default function BlogHubPage() {
               <time dateTime={post.date}>{formatBlogDate(post.date)}</time>
               <span className="inline-flex items-center gap-1">
                 <Clock className="h-3.5 w-3.5" />
-                {post.readingMinutes} min
+                {readingMinutes(post)} min
               </span>
             </div>
             <Link

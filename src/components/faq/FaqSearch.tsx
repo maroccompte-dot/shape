@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { Search } from "lucide-react";
+import { LinkedText } from "@/components/ui/LinkedText";
 
 export type FaqItem = {
   id: string;
@@ -80,7 +81,7 @@ export function FaqSearch({ items }: { items: FaqItem[] }) {
                 {item.question}
               </summary>
               <div className="border-t border-border px-5 py-4 text-sm leading-relaxed text-muted">
-                {item.answer}
+                <LinkedText text={item.answer} />
               </div>
             </details>
           ))
