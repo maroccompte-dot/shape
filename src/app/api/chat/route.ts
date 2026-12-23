@@ -92,7 +92,7 @@ export async function POST(req: Request) {
       },
       contents,
       // Large : les modèles « thinking » consomment des tokens avant de répondre.
-      generationConfig: { temperature: 0.6, maxOutputTokens: 2048 },
+      generationConfig: { temperature: 0.3, maxOutputTokens: 2048 },
     })
   );
   if (!raw) return Response.json({ error: "unavailable" }, { status: 502 });
