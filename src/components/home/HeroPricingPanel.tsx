@@ -28,9 +28,9 @@ export function HeroPricingPanel() {
             IPTV Maroc · {SITE.domain}
           </p>
           <h1 className="font-display text-4xl font-bold leading-[1.08] text-white sm:text-5xl lg:text-[3.4rem]">
-            IPTV Maroc{" "}
+            IPTV Maroc :{" "}
             <span className="bg-gradient-to-r from-violet-300 via-purple to-fuchsia-300 bg-clip-text text-transparent">
-              fluide, 4K,
+              meilleur abonnement IPTV
             </span>{" "}
             sans coupure
           </h1>
