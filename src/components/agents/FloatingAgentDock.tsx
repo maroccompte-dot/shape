@@ -61,7 +61,7 @@ const QUICK = [
   {
     label: "Payer (RIB / Stripe)",
     reply:
-      "Comme sur Virgin Megastore : Maroc = virement Attijariwafa ou CIH (ou CashPlus / Wafacash) ; hors Maroc = carte Stripe (€). Choisissez ci-dessous.",
+      "Maroc = virement Attijariwafa ou CIH (ou CashPlus / Wafacash) ; hors Maroc = carte Stripe (€). Choisissez ci-dessous.",
     href: null,
     pay: { kind: "choose" } as PayPanel,
   },
@@ -163,7 +163,7 @@ function StripeCard({ packId }: { packId?: PackId }) {
     <div className="mt-2 space-y-1.5 rounded-xl border border-[#635bff]/40 bg-black/35 p-2.5">
       <p className="text-xs font-bold text-white">Carte bancaire · Stripe (€)</p>
       <p className="text-[10px] text-muted">
-        Hors Maroc / MRE — mêmes liens Stripe que Virgin Megastore.
+        Hors Maroc / MRE — paiement par carte en euros.
       </p>
       {packs.map((p) => (
         <a
@@ -281,7 +281,7 @@ export function FloatingAgentDock() {
 
   function showPayChooser(extra = "") {
     pushBot(
-      `${extra}Maroc : virement Attijariwafa ou CIH (même RIB que Virgin), ou CashPlus / Wafacash. Hors Maroc : Stripe (€).`.trim(),
+      `${extra}Maroc : virement Attijariwafa ou CIH, ou CashPlus / Wafacash. Hors Maroc : Stripe (€).`.trim(),
       { pay: { kind: "choose" } }
     );
   }

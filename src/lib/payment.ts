@@ -8,7 +8,7 @@ const STRIPE_EUR: Record<PackId, string> = {
   premium: "STRIPE_LINK_PREMIUM_EUR",
 };
 
-/** Liens Stripe (euros / hors Maroc) — mêmes URLs que virginmegastore.ma */
+/** Liens Stripe (euros / hors Maroc) */
 export function stripeLink(packId: PackId, currency: PayCurrency = "EUR"): string | undefined {
   if (currency !== "EUR") return undefined;
   const key = STRIPE_EUR[packId];
@@ -41,7 +41,7 @@ export function formatRib(rib: string): string {
   return `${d.slice(0, 3)} ${d.slice(3, 6)} ${d.slice(6, 22)} ${d.slice(22)}`;
 }
 
-/** Discours paiement (aligné virginmegastore.ma) */
+/** Discours paiement */
 export const PAYMENT_DISCOURSE = {
   mad: "Au Maroc : virement Attijariwafa bank ou CIH Bank, ou dépôt CashPlus / Wafacash. Envoyez le reçu au concierge pour activer.",
   eur: "Hors Maroc / MRE : carte bancaire en euros via Stripe (Visa / Mastercard). Joignez le reçu au concierge.",

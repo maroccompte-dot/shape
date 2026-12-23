@@ -41,7 +41,7 @@ export function ContactTriageAgent() {
   const [pack, setPack] = useState<(typeof PACKS)[number]>("Je ne sais pas encore");
   const [name, setName] = useState("");
   const [city, setCity] = useState("");
-  const [formStatus, setFormStatus] = useState<"idle" | "sent">("idle");
+  const [formLink, setFormLink] = useState<string | null>(null);
 
   const message = useMemo(() => {
     const type = REQUEST_TYPES.find((r) => r.id === request)!;
@@ -60,9 +60,21 @@ export function ContactTriageAgent() {
 
   const wa = whatsappLink(message);
 
-  function onSubmitForm(e: FormEvent) {
+  function onSubmitForm(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    setFormStatus("sent");
+    const data = new FormData(e.currentTarget);
+    const field = (key: string) => String(data.get(key) ?? "").trim();
+    const link = whatsappLink(
+      [
+        `Bonjour Shape (${SITE.domain}),`,
+        field("message"),
+        `Nom : ${field("fullname")}`,
+        `Email : ${field("email")}`,
+        `Téléphone : ${field("phone")}`,
+      ].join("\n")
+    );
+    setFormLink(link);
+    window.open(link, "_blank", "noopener,noreferrer");
   }
 
   return (
@@ -165,8 +177,8 @@ export function ContactTriageAgent() {
       <section className="glass rounded-2xl border border-border p-6 sm:p-8">
         <h2 className="font-display text-xl font-bold">Formulaire classique</h2>
         <p className="mt-2 text-sm text-muted">
-          Laissez vos coordonnées — nous répondons sous 24 h ouvrées (souvent
-          plus vite via WhatsApp).
+          Remplissez vos coordonnées : WhatsApp s&apos;ouvre avec votre message
+          prêt, il ne reste qu&apos;à l&apos;envoyer.
         </p>
         <form onSubmit={onSubmitForm} className="mt-5 space-y-4">
           <label className="block text-sm">
@@ -210,12 +222,20 @@ export function ContactTriageAgent() {
             className="inline-flex items-center gap-2 rounded-xl bg-purple px-5 py-3 text-sm font-semibold text-white"
           >
             <Send className="h-4 w-4" />
-            Envoyer
+            Continuer sur WhatsApp
           </button>
-          {formStatus === "sent" ? (
-            <p className="text-sm text-teal">
-              Merci — message enregistré. Pour une réponse immédiate, utilisez
-              aussi WhatsApp.
+          {formLink ? (
+            <p role="status" className="text-sm text-teal">
+              Votre message est prêt : appuyez sur Envoyer dans WhatsApp. Rien ne
+              s&apos;est ouvert ?{" "}
+              <a
+                href={formLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold underline"
+              >
+                Ouvrir WhatsApp
+              </a>
             </p>
           ) : null}
         </form>

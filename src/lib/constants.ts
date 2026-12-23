@@ -5,7 +5,7 @@ export const SITE = {
   url: "https://shape.ma",
   locale: "fr_MA",
   language: "fr-MA",
-  whatsapp: "212600000000",
+  whatsapp: "212665313215",
   email: "contact@shape.ma",
   tagline: "IPTV Maroc premium — fluide, 4K et sans coupure",
 } as const;
