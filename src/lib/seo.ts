@@ -13,6 +13,13 @@ export function absoluteUrl(path = "/"): string {
   return `${SITE.url}${clean === "/" ? "" : clean}`;
 }
 
+const OG_IMAGE = {
+  url: absoluteUrl("/og.png"),
+  width: 1200,
+  height: 630,
+  alt: `${SITE.name} — packs Pro, Extra et Premium en DHS`,
+};
+
 export function buildMetadata({
   title,
   description,
@@ -45,11 +52,13 @@ export function buildMetadata({
       siteName: SITE.name,
       locale: SITE.locale,
       type: "website",
+      images: [OG_IMAGE],
     },
     twitter: {
-      card: "summary",
+      card: "summary_large_image",
       title: fullTitle,
       description,
+      images: [OG_IMAGE.url],
     },
     robots: {
       index: true,

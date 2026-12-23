@@ -10,107 +10,160 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 
-type Isp = "iam" | "inwi" | "orange" | "other";
 type LinkType = "fiber" | "adsl" | "4g";
 
-interface Result {
+interface Measurement {
   latencyMs: number;
-  downloadMbps: number;
   jitterMs: number;
+  downloadMbps: number;
+}
+
+interface Result extends Measurement {
   score: number;
   protocol: string;
   quality: string;
   advice: string;
 }
 
-function simulateDiagnostic(isp: Isp, link: LinkType): Result {
-  const baseLatency =
-    link === "fiber" ? 18 : link === "adsl" ? 42 : 55;
-  const ispBonus = isp === "iam" ? -3 : isp === "inwi" ? -1 : isp === "orange" ? -2 : 5;
-  const latencyMs = Math.max(8, Math.round(baseLatency + ispBonus + Math.random() * 12));
-  const downloadMbps =
-    link === "fiber"
-      ? 80 + Math.random() * 120
-      : link === "adsl"
-        ? 8 + Math.random() * 14
-        : 20 + Math.random() * 40;
-  const jitterMs = Math.round((link === "fiber" ? 2 : 8) + Math.random() * 6);
-  const mbps = Math.round(downloadMbps * 10) / 10;
+/** Fichier aléatoire (3 Mo, incompressible) servi par le CDN du site. */
+const TEST_FILE = "/speedtest.bin";
+const PING_COUNT = 6;
+const MAX_ROUNDS = 3;
+const ENOUGH_MS = 2500;
+const TIMEOUT_MS = 8000;
 
-  let quality = "HD 720p";
-  let protocol = "HLS adaptatif (sécurisé)";
-  let advice =
-    "Débit correct pour du live HD. Pack Pro recommandé ; évitez le 4K en heures de pointe.";
+async function measureLatency(onStep: (done: number) => void) {
+  const samples: number[] = [];
+  // Le premier aller-retour ouvre la connexion : il n'est pas compté.
+  for (let i = 0; i <= PING_COUNT; i++) {
+    const t0 = performance.now();
+    const res = await fetch(TEST_FILE, {
+      method: "HEAD",
+      cache: "no-store",
+      signal: AbortSignal.timeout(TIMEOUT_MS),
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    if (i > 0) samples.push(performance.now() - t0);
+    onStep((i + 1) / (PING_COUNT + 1));
+  }
+  const sorted = [...samples].sort((a, b) => a - b);
+  const mid = sorted.length / 2;
+  const latencyMs = (sorted[mid - 1] + sorted[mid]) / 2;
+  const gaps = samples.slice(1).map((v, i) => Math.abs(v - samples[i]));
+  const jitterMs = gaps.reduce((sum, v) => sum + v, 0) / gaps.length;
+  return { latencyMs: Math.round(latencyMs), jitterMs: Math.round(jitterMs) };
+}
 
-  if (mbps >= 25 && latencyMs < 45) {
+async function measureDownload(onStep: (done: number) => void) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
+  const start = performance.now();
+  const marks: { t: number; bytes: number }[] = [];
+  let bytes = 0;
+
+  try {
+    for (let round = 0; round < MAX_ROUNDS; round++) {
+      const res = await fetch(TEST_FILE, {
+        cache: "no-store",
+        signal: controller.signal,
+      });
+      if (!res.ok || !res.body) throw new Error(`HTTP ${res.status}`);
+      const reader = res.body.getReader();
+      for (;;) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        bytes += value.byteLength;
+        const t = performance.now() - start;
+        marks.push({ t, bytes });
+        onStep(Math.min(1, t / ENOUGH_MS));
+      }
+      if (performance.now() - start > ENOUGH_MS) break;
+    }
+  } catch (error) {
+    // Ligne lente : le délai coupe le test, les octets déjà reçus suffisent.
+    if (!controller.signal.aborted || marks.length < 2) throw error;
+  } finally {
+    clearTimeout(timer);
+  }
+
+  const last = marks[marks.length - 1];
+  // On ignore le premier quart du temps (montée en charge TCP).
+  const warm = marks.find((m) => m.t >= last.t / 4) ?? marks[0];
+  const from = last.t - warm.t > 50 ? warm : { t: 0, bytes: 0 };
+  const mbps = ((last.bytes - from.bytes) * 8) / ((last.t - from.t) * 1000);
+  return Math.round(mbps * 10) / 10;
+}
+
+function analyse(m: Measurement, link: LinkType): Result {
+  const { latencyMs, jitterMs, downloadMbps: mbps } = m;
+  let quality: string;
+  let protocol: string;
+  let advice: string;
+
+  if (mbps >= 25) {
     quality = "4K UHD";
-    protocol = "HLS Low-Latency + Anti-Freeze 2.2";
+    protocol = "HLS adaptatif, buffer court";
     advice =
-      "Excellent pour un Serveur IPTV sans coupure Maroc. Pack Premium / Extra conseillé pour le 4K sport.";
-  } else if (mbps >= 12) {
+      "Débit suffisant pour le 4K. Les packs Extra et Premium proposent la 4K.";
+  } else if (mbps >= 10) {
     quality = "Full HD 1080p";
-    protocol = "HLS adaptatif + Anti-Freeze 2.0";
+    protocol = "HLS adaptatif";
     advice =
-      "Idéal Full HD. Sur ADSL, restez en FHD ; sur fibre, activez le 4K progressivement.";
+      "Débit adapté au Full HD, mais trop juste pour une 4K stable (25 Mbps conseillés).";
+  } else if (mbps >= 5) {
+    quality = "HD 720p";
+    protocol = "HLS adaptatif, buffer étendu";
+    advice =
+      "Restez en HD et évitez les téléchargements pendant le direct. Pack Pro suffisant.";
+  } else {
+    quality = "SD";
+    protocol = "HLS adaptatif, buffer étendu";
+    advice =
+      "Débit trop faible pour une HD stable. Rapprochez-vous de la box ou passez en Ethernet, puis relancez le test avant de souscrire.";
   }
 
-  if (link === "4g" && latencyMs > 50) {
-    protocol = "HLS conservateur (buffer étendu)";
+  if (latencyMs >= 150 || jitterMs >= 40) {
     advice +=
-      " En 4G, limitez-vous à 1 appareil actif et privilégiez le Wi-Fi fibre dès que possible.";
+      " La connexion est irrégulière : essayez le Wi-Fi 5 GHz ou un câble Ethernet.";
+  }
+  if (link === "4g") {
+    advice +=
+      " En 4G / 5G, le débit varie selon l'heure et la couverture : refaites le test le soir.";
   }
 
-  const score = Math.min(
-    100,
-    Math.round(
-      (mbps >= 25 ? 40 : mbps >= 12 ? 28 : 15) +
-        (latencyMs < 30 ? 35 : latencyMs < 50 ? 25 : 12) +
-        (jitterMs < 8 ? 25 : 12)
-    )
-  );
+  const score =
+    (mbps >= 25 ? 50 : mbps >= 10 ? 38 : mbps >= 5 ? 22 : 8) +
+    (latencyMs < 80 ? 25 : latencyMs < 150 ? 17 : 8) +
+    (jitterMs < 15 ? 25 : jitterMs < 40 ? 15 : 5);
 
-  return {
-    latencyMs,
-    downloadMbps: mbps,
-    jitterMs,
-    score,
-    protocol,
-    quality,
-    advice,
-  };
+  return { ...m, score, protocol, quality, advice };
 }
 
 export function LiveNetworkDiagnostic() {
-  const [isp, setIsp] = useState<Isp>("iam");
   const [link, setLink] = useState<LinkType>("fiber");
   const [running, setRunning] = useState(false);
   const [result, setResult] = useState<Result | null>(null);
+  const [failed, setFailed] = useState(false);
   const [progress, setProgress] = useState(0);
 
   async function runTest() {
     setRunning(true);
     setResult(null);
+    setFailed(false);
     setProgress(0);
-    for (let i = 1; i <= 8; i++) {
-      await new Promise((r) => setTimeout(r, 220));
-      setProgress(i * 12.5);
-    }
-    // Lightweight real RTT sample via favicon fetch timing
-    let sampledLatency: number | null = null;
     try {
-      const t0 = performance.now();
-      await fetch("/", { cache: "no-store", method: "HEAD" });
-      sampledLatency = Math.round(performance.now() - t0);
+      const ping = await measureLatency((p) => setProgress(p * 30));
+      const downloadMbps = await measureDownload((p) =>
+        setProgress(30 + p * 70)
+      );
+      setResult(analyse({ ...ping, downloadMbps }, link));
+      setProgress(100);
     } catch {
-      sampledLatency = null;
+      setFailed(true);
+      setProgress(0);
+    } finally {
+      setRunning(false);
     }
-    const base = simulateDiagnostic(isp, link);
-    if (sampledLatency !== null) {
-      base.latencyMs = Math.round(base.latencyMs * 0.55 + sampledLatency * 0.45);
-    }
-    setResult(base);
-    setRunning(false);
-    setProgress(100);
   }
 
   return (
@@ -124,26 +177,13 @@ export function LiveNetworkDiagnostic() {
             Live Network Diagnostic
           </h2>
           <p className="mt-1 text-sm text-muted">
-            Évaluez latence, bande passante estimée et protocole optimal pour un
-            streaming IPTV stable sur fibre, ADSL ou 4G au Maroc.
+            Mesure réelle de la latence et du débit entre votre appareil et notre
+            site. Le test télécharge jusqu&apos;à 9 Mo.
           </p>
         </div>
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2">
-        <label className="block text-sm">
-          <span className="mb-1.5 block font-semibold">Opérateur</span>
-          <select
-            value={isp}
-            onChange={(e) => setIsp(e.target.value as Isp)}
-            className="w-full rounded-xl border border-border bg-black/40 px-3 py-2.5 text-foreground outline-none focus:border-teal"
-          >
-            <option value="iam">Maroc Telecom</option>
-            <option value="inwi">Inwi</option>
-            <option value="orange">Orange Maroc</option>
-            <option value="other">Autre / 4G voyage</option>
-          </select>
-        </label>
         <label className="block text-sm">
           <span className="mb-1.5 block font-semibold">Type de liaison</span>
           <select
@@ -169,7 +209,7 @@ export function LiveNetworkDiagnostic() {
         ) : (
           <Gauge className="h-4 w-4" />
         )}
-        {running ? "Diagnostic en cours…" : "Lancer le test serveur"}
+        {running ? "Diagnostic en cours…" : "Lancer le test"}
       </button>
 
       {running || progress > 0 ? (
@@ -179,6 +219,12 @@ export function LiveNetworkDiagnostic() {
             style={{ width: `${progress}%` }}
           />
         </div>
+      ) : null}
+
+      {failed ? (
+        <p role="alert" className="mt-4 text-sm text-amber-200">
+          Le test n&apos;a pas abouti. Vérifiez votre connexion, puis relancez-le.
+        </p>
       ) : null}
 
       {result ? (
@@ -193,7 +239,7 @@ export function LiveNetworkDiagnostic() {
           </div>
           <div className="rounded-xl border border-border bg-black/30 p-4">
             <p className="flex items-center gap-2 text-xs uppercase tracking-wider text-muted">
-              <Gauge className="h-3.5 w-3.5" /> Débit estimé
+              <Gauge className="h-3.5 w-3.5" /> Débit mesuré
             </p>
             <p className="mt-1 font-display text-2xl font-bold">
               {result.downloadMbps} Mbps
@@ -214,11 +260,15 @@ export function LiveNetworkDiagnostic() {
             </p>
             <p className="mt-2 text-sm text-foreground/85">{result.advice}</p>
             <p className="mt-3 text-sm">
-              Jitter estimé : {result.jitterMs} ms —{" "}
+              Gigue (jitter) mesurée : {result.jitterMs} ms —{" "}
               <Link href="/abonnement-iptv" className="font-semibold text-teal underline">
-                voir les packs Anti-Freeze
+                voir les packs
               </Link>
               .
+            </p>
+            <p className="mt-3 text-xs text-muted">
+              Mesure faite vers l&apos;hébergement de shape.ma, pas vers les
+              serveurs IPTV : elle évalue votre ligne, pas un flux en direct.
             </p>
           </div>
         </div>
