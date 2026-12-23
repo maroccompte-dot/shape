@@ -542,7 +542,7 @@ function PanelCommande() {
     {
       n: "2",
       t: "Payez",
-      d: "Virement Attijariwafa ou CIH, ou carte via Stripe hors Maroc.",
+      d: "Virement Attijariwafa ou CIH. Hors Maroc : écrivez-nous sur WhatsApp.",
     },
     {
       n: "3",

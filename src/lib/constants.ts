@@ -10,6 +10,12 @@ export const SITE = {
   tagline: "IPTV Maroc premium — fluide, 4K et sans coupure",
 } as const;
 
+/**
+ * Paiement par carte (Stripe). Désactivé tant que les noms des packs affichés
+ * par Stripe ne correspondent pas à ceux du site.
+ */
+export const CARD_PAYMENT_ENABLED: boolean = false;
+
 export const NAV_LINKS = [
   { href: "/", label: "IPTV Maroc", short: "Accueil" },
   { href: "/abonnement-iptv", label: "Abonnement IPTV Maroc", short: "Abonnement" },

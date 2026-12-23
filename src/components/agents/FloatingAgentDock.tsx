@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useMemo, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import {
   Bot,
   Building2,
@@ -15,7 +15,9 @@ import {
   Sparkles,
   X,
 } from "lucide-react";
-import { whatsappLink } from "@/lib/constants";
+import type { ChatCard } from "@/lib/chat-cards";
+import { CARD_PAYMENT_ENABLED, whatsappLink } from "@/lib/constants";
+import { LinkedText } from "@/components/ui/LinkedText";
 import type { PackId } from "@/lib/packs";
 import { PACKS } from "@/lib/packs";
 
@@ -32,6 +34,7 @@ type Msg = {
   text: string;
   href?: string;
   pay?: PayPanel;
+  cards?: ChatCard[];
 };
 
 const QUICK = [
@@ -59,9 +62,9 @@ const QUICK = [
     href: "/faq" as string | null,
   },
   {
-    label: "Payer (RIB / Stripe)",
+    label: "Payer par virement",
     reply:
-      "Maroc = virement Attijariwafa ou CIH ; hors Maroc = carte Stripe (€). Choisissez ci-dessous.",
+      "Au Maroc : virement Attijariwafa ou CIH, choisissez ci-dessous. Hors Maroc : écrivez-nous sur WhatsApp.",
     href: null,
     pay: { kind: "choose" } as PayPanel,
   },
@@ -151,7 +154,7 @@ function RibCard({ bank, packId }: { bank: "attijari" | "cih"; packId?: PackId }
       ) : null}
       <p className="text-[10px] leading-relaxed text-muted">
         Collez le RIB dans votre app bancaire, virez le montant exact, puis
-        envoyez ici la capture / référence du virement 📷.
+        envoyez-nous le reçu sur WhatsApp.
       </p>
     </div>
   );
@@ -212,24 +215,29 @@ function PayChooser({
         <Building2 className="h-3.5 w-3.5 text-teal" />
         RIB CIH Bank (Maroc)
       </button>
-      <button
-        type="button"
-        onClick={onStripe}
-        className="flex min-h-9 w-full items-center gap-2 rounded-lg border border-white/10 bg-white/5 px-2.5 text-left text-[11px] font-semibold text-violet-50 hover:border-[#635bff]"
-      >
-        <CreditCard className="h-3.5 w-3.5 text-[#a5a0ff]" />
-        Stripe carte (€) — hors Maroc
-      </button>
+      {CARD_PAYMENT_ENABLED ? (
+        <button
+          type="button"
+          onClick={onStripe}
+          className="flex min-h-9 w-full items-center gap-2 rounded-lg border border-white/10 bg-white/5 px-2.5 text-left text-[11px] font-semibold text-violet-50 hover:border-[#635bff]"
+        >
+          <CreditCard className="h-3.5 w-3.5 text-[#a5a0ff]" />
+          Stripe carte (€) — hors Maroc
+        </button>
+      ) : null}
     </div>
   );
 }
 
 export function FloatingAgentDock() {
   const router = useRouter();
+  const pathname = usePathname();
   const titleId = useId();
   const panelRef = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState("");
+  const [loading, setLoading] = useState(false);
+  const endRef = useRef<HTMLDivElement>(null);
   const [messages, setMessages] = useState<Msg[]>([
     {
       role: "bot",
@@ -255,6 +263,10 @@ export function FloatingAgentDock() {
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
 
+  useEffect(() => {
+    if (open) endRef.current?.scrollIntoView({ block: "nearest" });
+  }, [messages, loading, open]);
+
   function pushBot(text: string, opts?: { href?: string; pay?: PayPanel }) {
     setMessages((m) => [
       ...m,
@@ -278,17 +290,43 @@ export function FloatingAgentDock() {
 
   function showPayChooser(extra = "") {
     pushBot(
-      `${extra}Nous acceptons le virement Attijariwafa ou CIH au Maroc, et la carte via Stripe (€) hors Maroc.`.trim(),
+      `${extra}Au Maroc, nous acceptons le virement Attijariwafa ou CIH. Hors Maroc : écrivez-nous sur WhatsApp.`.trim(),
       { pay: { kind: "choose" } }
     );
   }
 
-  function onSend(e: FormEvent) {
+  async function onSend(e: FormEvent) {
     e.preventDefault();
     const text = input.trim();
-    if (!text) return;
-    setMessages((m) => [...m, { role: "user", text }]);
+    if (!text || loading) return;
+    const history: Msg[] = [...messages, { role: "user", text }];
+    setMessages(history);
     setInput("");
+    setLoading(true);
+    try {
+      const res = await fetch("/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          page: pathname,
+          messages: history.map((m) => ({ role: m.role, text: m.text })),
+        }),
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data: { reply: string; cards: ChatCard[] } = await res.json();
+      setMessages((m) => [
+        ...m,
+        { role: "bot", text: data.reply, cards: data.cards },
+      ]);
+    } catch {
+      // IA indisponible : le concierge répond avec ses réponses préparées.
+      scriptedReply(text);
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  function scriptedReply(text: string) {
     const lower = text.toLowerCase();
 
     setTimeout(() => {
@@ -308,7 +346,10 @@ export function FloatingAgentDock() {
           : lower.includes("attijari")
             ? "attijari"
             : undefined;
-        if (lower.includes("stripe") || lower.includes("carte") || lower.includes("euro")) {
+        if (
+          CARD_PAYMENT_ENABLED &&
+          (lower.includes("stripe") || lower.includes("carte") || lower.includes("euro"))
+        ) {
           pushBot("Voici les liens Stripe (€) — hors Maroc / MRE.", {
             pay: { kind: "stripe" },
           });
@@ -336,7 +377,7 @@ export function FloatingAgentDock() {
         lower.includes("premium")
       ) {
         reply =
-          "Tarifs Shape : Pro 299 DHS, Extra 449 DHS, Premium 599 DHS / an. Pour payer, dites « payer » — RIB ou Stripe dans le chat.";
+          "Tarifs Shape : Pro 299 DHS, Extra 449 DHS, Premium 599 DHS / an. Pour payer, dites « payer » : le RIB s'affiche dans le chat.";
         href = "/abonnement-iptv";
       } else if (lower.includes("install") || lower.includes("smart") || lower.includes("tutoriel")) {
         reply =
@@ -363,7 +404,7 @@ export function FloatingAgentDock() {
         href = "/blog";
       } else if (lower.includes("whatsapp") || lower.includes("commander")) {
         reply =
-          "Cliquez sur « WhatsApp checkout » ou dites « payer » pour RIB / Stripe.";
+          "Cliquez sur « WhatsApp checkout » ou dites « payer » pour obtenir le RIB.";
       }
 
       pushBot(reply, { href });
@@ -417,7 +458,9 @@ export function FloatingAgentDock() {
                     : "ml-auto bg-teal/20 text-teal-50"
                 }`}
               >
-                <p>{msg.text}</p>
+                <p className="whitespace-pre-line">
+                  {msg.role === "bot" ? <LinkedText text={msg.text} /> : msg.text}
+                </p>
                 {msg.href ? (
                   <Link
                     href={msg.href}
@@ -441,6 +484,24 @@ export function FloatingAgentDock() {
                     }
                   />
                 ) : null}
+                {msg.cards?.map((card) =>
+                  card.type === "rib" ? (
+                    <RibCard key="rib" bank={card.bank} packId={card.packId} />
+                  ) : (
+                    <a
+                      key={card.type}
+                      href={card.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-2 flex min-h-10 items-center justify-center gap-2 rounded-xl bg-[#25D366] px-3 text-xs font-semibold text-[#052e16]"
+                    >
+                      <MessageCircle className="h-4 w-4" aria-hidden />
+                      {card.type === "order"
+                        ? "Envoyer la commande sur WhatsApp"
+                        : "Parler à un conseiller"}
+                    </a>
+                  )
+                )}
                 {msg.pay?.kind === "rib" && msg.pay.bank ? (
                   <RibCard bank={msg.pay.bank} packId={msg.pay.packId} />
                 ) : null}
@@ -449,6 +510,10 @@ export function FloatingAgentDock() {
                 ) : null}
               </div>
             ))}
+            {loading ? (
+              <p className="px-3 text-xs text-muted">Le concierge écrit…</p>
+            ) : null}
+            <div ref={endRef} />
             <nav
               aria-label="Actions rapides du concierge"
               className="flex flex-wrap gap-2 pt-1"
@@ -491,7 +556,7 @@ export function FloatingAgentDock() {
             <input
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              placeholder="Ex: payer · RIB CIH · Stripe…"
+              placeholder="Posez votre question…"
               aria-label="Votre question IPTV"
               className="min-h-11 flex-1 rounded-xl border border-border bg-black/40 px-3 py-2 text-sm outline-none focus:border-teal"
             />
@@ -499,10 +564,15 @@ export function FloatingAgentDock() {
               type="submit"
               className="min-h-11 min-w-11 rounded-xl bg-teal p-2.5 text-[#042f2e]"
               aria-label="Envoyer le message"
+              disabled={loading}
             >
               <Send className="h-4 w-4" />
             </button>
           </form>
+          <p className="px-3 pb-2 text-[10px] leading-snug text-muted">
+            Assistant IA (Google Gemini) : il peut se tromper. N&apos;envoyez ni
+            mot de passe ni numéro de carte.
+          </p>
         </div>
       ) : null}
 

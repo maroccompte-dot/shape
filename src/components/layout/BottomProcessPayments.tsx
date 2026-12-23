@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
+import { CARD_PAYMENT_ENABLED } from "@/lib/constants";
 import {
   ArrowRight,
   CreditCard,
@@ -20,7 +21,7 @@ const STEPS = [
     n: "02",
     icon: Lock,
     title: "Payer en sécurité",
-    subtitle: "Virement au Maroc, carte via Stripe ailleurs",
+    subtitle: "Virement Attijariwafa bank ou CIH Bank",
     href: "/contact",
   },
   {
@@ -37,6 +38,7 @@ const PAYMENTS: {
   src: string;
   width: number;
   height: number;
+  card?: boolean;
 }[] = [
   {
     name: "Attijariwafa bank",
@@ -44,10 +46,10 @@ const PAYMENTS: {
     width: 100,
     height: 24,
   },
-  { name: "Visa", src: "/payments/visa.svg", width: 52, height: 20 },
-  { name: "Mastercard", src: "/payments/mastercard.svg", width: 40, height: 26 },
+  { name: "Visa", src: "/payments/visa.svg", width: 52, height: 20, card: true },
+  { name: "Mastercard", src: "/payments/mastercard.svg", width: 40, height: 26, card: true },
   { name: "CIH Bank", src: "/payments/cih.png", width: 84, height: 22 },
-  { name: "Stripe", src: "/payments/stripe.svg", width: 56, height: 24 },
+  { name: "Stripe", src: "/payments/stripe.svg", width: 56, height: 24, card: true },
 ];
 
 export function BottomProcessPayments() {
@@ -117,7 +119,7 @@ export function BottomProcessPayments() {
         </div>
 
         <div className="flex gap-2.5 overflow-x-auto pb-2 sm:flex-wrap sm:justify-center sm:overflow-visible">
-          {PAYMENTS.map((p) => (
+          {PAYMENTS.filter((p) => CARD_PAYMENT_ENABLED || !p.card).map((p) => (
             <div
               key={p.name}
               title={p.name}
@@ -135,8 +137,8 @@ export function BottomProcessPayments() {
         </div>
 
         <p className="mt-5 text-center text-xs text-muted">
-          Maroc : virement Attijariwafa bank ou CIH Bank. Hors Maroc : carte Visa
-          ou Mastercard via Stripe, en euros. Validation via WhatsApp.
+          Maroc : virement Attijariwafa bank ou CIH Bank. Hors Maroc :
+          écrivez-nous sur WhatsApp. Validation via WhatsApp.
         </p>
       </div>
     </section>

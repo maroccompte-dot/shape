@@ -1,4 +1,5 @@
 import { NextRequest } from "next/server";
+import { CARD_PAYMENT_ENABLED } from "@/lib/constants";
 import { stripeLink } from "@/lib/payment";
 import type { PackId } from "@/lib/packs";
 
@@ -15,11 +16,11 @@ export async function GET(_req: NextRequest, ctx: Ctx) {
     return Response.redirect(new URL("/abonnement-iptv", _req.url), 302);
   }
 
-  const url = stripeLink(pack, "EUR");
+  const url = CARD_PAYMENT_ENABLED ? stripeLink(pack, "EUR") : undefined;
   if (url) {
     return Response.redirect(url, 302);
   }
 
   // Pas de lien Stripe : renvoyer vers le concierge / contact
-  return Response.redirect(new URL("/contact?pay=stripe", _req.url), 302);
+  return Response.redirect(new URL("/contact", _req.url), 302);
 }

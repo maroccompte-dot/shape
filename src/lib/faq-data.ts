@@ -6,7 +6,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     category: "Facturation & Paiement au Maroc",
     question: "Quels moyens de paiement acceptez-vous au Maroc ?",
     answer:
-      "Au Maroc : virement bancaire vers Attijariwafa bank ou CIH Bank. Hors Maroc : carte Visa ou Mastercard via Stripe, en euros. Les tarifs affichés (299 / 449 / 599 DHS) sont annuels. Pour obtenir le RIB ou le lien Stripe, ouvrez le concierge Shape en bas de page.",
+      "Au Maroc : virement bancaire vers Attijariwafa bank ou CIH Bank. Hors Maroc : écrivez-nous sur WhatsApp pour connaître la solution disponible. Les tarifs affichés (299 / 449 / 599 DHS) sont annuels. Pour obtenir le RIB, ouvrez le concierge Shape en bas de page.",
   },
   {
     id: "pay-2",

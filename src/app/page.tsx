@@ -79,8 +79,8 @@ const STEPS = [
   },
   {
     n: "02",
-    title: "Payez par virement ou carte",
-    text: "Au Maroc : virement Attijariwafa ou CIH. Hors Maroc : carte bancaire via Stripe.",
+    title: "Payez par virement",
+    text: "Au Maroc : virement Attijariwafa ou CIH. Hors Maroc : écrivez-nous sur WhatsApp.",
   },
   {
     n: "03",
@@ -448,7 +448,7 @@ export default function HomePage() {
             {
               icon: CheckCircle2,
               title: "Paiement simple",
-              text: "Virement Attijariwafa ou CIH, ou carte bancaire via Stripe hors Maroc.",
+              text: "Virement Attijariwafa ou CIH. Hors Maroc : écrivez-nous sur WhatsApp.",
             },
           ].map((item) => (
             <article
